@@ -642,8 +642,8 @@ body:not(.role-auftraggeber) .ag-only { display: none !important; }
   </form>
 </dialog>
 
-<script src="audit_data.enc.js?v=20261119082544" onerror="void 0"></script>
-<script src="audit_data_ag.enc.js?v=20261119082544" onerror="void 0"></script>
+<script src="audit_data.enc.js?v=20261208173936" onerror="void 0"></script>
+<script src="audit_data_ag.enc.js?v=20261208173936" onerror="void 0"></script>
 <script>
 "use strict";
 const PUBLIC_SITE = !window.AUDIT_SEED && !!(window.AUDIT_SEED_ENC || window.AUDIT_SEED_ENC_AG);
@@ -1718,7 +1718,7 @@ const zaehlt = p => !p.alternativ;
 const angenommen = p => zaehlt(p) && (p.status === "gruen" || p.status === "gelb");
 function entfallBetrag(e) { const ep = lvMap()[e.oz]?.ep; return e.menge == null || ep == null ? 0 : r2(e.menge * ep); }
 /* Freigegebener Betrag einer Position: bei teilweiser Freigabe freigegebene Menge × EP, sonst der angebotene Gesamtpreis. */
-const freiBetrag = p => p.menge_frei != null && p.menge_frei !== "" ? r2(Number(p.menge_frei) * (Number(p.ep) || 0)) : (Number(p.gp) || 0);
+const freiBetrag = p => p.menge_frei != null && p.menge_frei !== "" ? r2(Number(p.menge_frei) * (Number(p.ep_frei || p.ep) || 0)) : (p.ep_frei != null && p.ep_frei !== "" ? r2(Number(p.menge) * Number(p.ep_frei)) : (Number(p.gp) || 0));
 function angebotRechnen(t) {
   const list = t.angebot_pos || [];
   const sum = (f, w = p => Number(p.gp) || 0) => r2(list.filter(f).reduce((a, p) => a + w(p), 0));
